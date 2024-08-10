@@ -7,7 +7,9 @@ use super::AccountDiscriminator;
 /// Pool ...
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, Pod, Zeroable)]
-pub struct Pool {}
+pub struct Pool {
+    pub total_batches: u64,
+}
 
 impl Discriminator for Pool {
     fn discriminator() -> u8 {
