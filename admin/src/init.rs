@@ -6,8 +6,9 @@ use crate::error::Error;
 pub async fn init(
     rpc_client: &RpcClient,
     keypair: &Keypair,
-    pool_url: String,
+    pool_url: Option<String>,
 ) -> Result<(), Error> {
+    let pool_url = pool_url.ok_or(Error::MissingPoolUrl)?;
     let pubkey = keypair.pubkey();
     let ix = ore_pool_api::sdk::launch(pubkey, pubkey, pool_url)?;
     let hash = rpc_client.get_latest_blockhash().await?;
